@@ -910,6 +910,7 @@
         video.addEventListener("pause", syncSound);
         video.addEventListener("volumechange", syncSound);
         video.addEventListener("canplay", function () { if (video.paused) tryPlay(); });
+        setInterval(function () { if (video.paused && !video.ended) tryPlay(); if (video.ended) playFromStart(); }, 1000);
         video.addEventListener("loadeddata", function () { if (video.paused) tryPlay(); });
         video.addEventListener("error", function () {
           if (errorRetries < 2) {
